@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine's Day 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+background:linear-gradient(135deg,#3b0000,#8b0000,#3b0000);
+font-family:'Cormorant Garamond', serif;
+color:white;
+overflow-x:hidden;
+background-size:400% 400%;
+animation:redGradient 12s ease infinite;
+}
+@keyframes redGradient{
+0%{
+background-position:0% 50%;
+}
+50%{
+background-position:100% 50%;
+}
+100%{
+background-position:0% 50%;
+}
+}
+
+body, 
+h1, h2, h3, h4, h5, h6, 
+p, span, div, 
+button {
+  color: #ffffff;
+}
+
+.moment{
+
+font-size: 22px;   /* increase overall text size */
+
+line-height: 2;    /* improves readability */
+
+}
+
+/* MEMORY LANE CINEMATIC ANIMATION */
+
+.moment{
+
+opacity: 0;
+
+transform: translateY(80px) scale(0.96);
+
+transition: all 1.6s ease;
+
+/* BIGGER BOX */
+width: 85%;
+max-width: 1000px;
+
+margin: 180px auto;
+
+padding: 60px 70px;
+
+border-radius: 28px;
+
+background: rgba(255,255,255,0.05);
+
+box-shadow:
+0 0 25px rgba(255,255,255,0.08),
+0 0 60px rgba(255,255,255,0.04);
+
+backdrop-filter: blur(6px);
+
+}
+
+/* when visible */
+.moment.show{
+
+opacity: 1;
+
+transform: translateY(0) scale(1.03);
+
+box-shadow:
+0 0 40px rgba(255,255,255,0.18),
+0 0 80px rgba(255,255,255,0.08);
+
+}
+
+/* title */
+.moment-title{
+
+font-family:'Cinzel', serif;
+
+font-size: 32px;
+
+margin-bottom: 25px;
+
+letter-spacing: 2px;
+
+}
+
+.moment-text{
+
+font-family:'Cormorant Garamond', serif;
+
+font-size: 24px;
+
+line-height: 1.9;
+
+opacity: 0.95;
+
+}
+
+#answer{
+
+width: 500px;          /* makes it broader */
+max-width: 80vw;      /* responsive for mobile */
+
+padding: 16px 20px;   /* makes it taller */
+
+font-size: 18px;
+
+border-radius: 30px;
+
+border: 1.5px solid rgba(255,255,255,0.6);
+
+background: rgba(255,255,255,0.05);
+
+color: white;
+
+outline: none;
+
+text-align: center;
+
+transition: all 0.4s ease;
+
+box-shadow: 0 0 10px rgba(255,255,255,0.15);
+
+}
+
+#answer:focus{
+
+border-color: white;
+
+box-shadow:
+0 0 15px rgba(255,255,255,0.4),
+0 0 30px rgba(255,255,255,0.2);
+
+transform: scale(1.03);
+
+}
+
+#answer::placeholder{
+
+color: rgba(255,255,255,0.6);
+
+font-style: italic;
+
+}
+
+.final-message{
+
+font-size: 0.5px;   /* smaller size */
+
+line-height: 1.3;
+
+letter-spacing: 1px;
+
+}
+
+
+.page{
+display:none;
+min-height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:40px;
+}
+
+.page.active{
+display:flex;
+opacity:1;
+animation:zoomIn 1s ease;
+}
+
+@keyframes zoomIn{
+from{
+transform:scale(1.05);
+}
+to{
+transform:scale(1);
+}
+}
+
+@keyframes textReveal{
+
+0%{
+opacity:0;
+transform:translateY(40px);
+filter:blur(10px);
+}
+
+60%{
+opacity:1;
+transform:translateY(-5px);
+filter:blur(0px);
+}
+
+100%{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+
+.page{
+display:none;
+min-height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:40px;
+opacity:0;
+transition:opacity 1s ease;
+}
+
+.page.active{
+display:flex;
+opacity:1;
+}
+
+.page.fade-out{
+opacity:0;
+}
+
+
+.kiss{
+position:fixed;
+font-size:24px;
+animation:floatKiss 4s ease forwards;
+}
+
+@keyframes floatKiss{
+0%{
+transform:scale(0.5);
+opacity:0;
+}
+50%{
+opacity:1;
+}
+100%{
+transform:translateY(-100px) scale(1.3);
+opacity:0;
+}
+}
+
+.active{
+display:flex;
+}
+
+button{
+padding:12px 28px;
+margin:15px;
+background:transparent;
+border:1px solid white;
+color:white;
+font-size:18px;
+border-radius:25px;
+cursor:pointer;
+}
+
+button:hover{
+background:white;
+color:black;
+}
+
+.handwritten{
+font-family:'Great Vibes', cursive;
+font-size:48px;
+letter-spacing:2px;
+}
+
+.typing{
+font-family:'Cinzel', serif;
+font-size:30px;
+letter-spacing:1.5px;
+opacity:0;
+transform:translateY(30px);
+animation:textReveal 1.5s ease forwards;
+text-shadow:
+0 0 10px rgba(255,255,255,0.4),
+0 0 20px rgba(255,255,255,0.2);
+}
+animation:
+textReveal 1.5s ease forwards,
+glowPulse 3s ease-in-out infinite;
+}
+@keyframes glowPulse{
+
+0%,100%{
+text-shadow:0 0 10px rgba(255,255,255,0.3);
+}
+
+50%{
+text-shadow:0 0 20px rgba(255,255,255,0.6);
+}
+
+}
+
+.heart{
+position:fixed;
+bottom:-10px;
+color:white;
+font-size:20px;
+animation:floatUp 10s linear infinite;
+}
+
+@keyframes floatUp{
+from{transform:translateY(0);opacity:1;}
+to{transform:translateY(-120vh);opacity:0;}
+}
+
+.kiss{
+position:fixed;
+font-size:24px;
+animation:explode 2s forwards;
+}
+
+@keyframes explode{
+from{transform:scale(0);}
+to{transform:scale(1.5);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+<div id="p1text" class="typing"></div>
+<button id="p1btn" onclick="showPage(2)" style="display:none;">Continue 🤭</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+<div class="typing">What was the first text you sent me? 🧐<br></div>
+<input id="answer" placeholder="(type your answer here, can go ahead only if you answer right)">
+<button onclick="checkAnswer()">Unlock ❤️</button>
+<div id="hint"></div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+<div id="p3text" class="typing"></div>
+<button id="p3btn" onclick="showPage(4)" style="display:none;">Enter ❤️</button>
+</div>
+
+<!-- PAGE 4 MEMORY LANE -->
+<div id="page4" class="page">
+
+<div class="moment">
+Every story has a beginning…<br>
+This is ours ❤️<br><br>
+Scroll down slowly, one by one...↓
+</div>
+
+<div class="moment">
+The day we first talked…😌<br><br>
+9th October 2023... The best day of my life... 🥹 The first time I ever slid into your DMs by myself.. That one birthday wish of mine to you... And I still remember your exact words "Thank you for your early wish girl"...😂 But honestly I am glad that I sent you that text... Cause that one text gave me you! And after that the way we started talking and bonding with eachother feels so magical...💖
+</div>
+
+<div class="moment">
+Our First Date…😍<br><br>
+14th October 2023... The day we first met...😋 It was another great day in my life to have met you... I still can't believe I actually agreed to meet a complete stranger even when I was not really looking for a date... Wasn't expecting, but it happened and I am very happy about it...😚 On that day the way we bonded, felt like we knew each other since years and we have been thick friends though we were not... 🤭 And that icecream lol, I was grateful enough to exchange my good shaped icecream with your dislocated icecream.... Hahaha...🤪
+</div>
+
+<div class="moment">
+Our First Kiss…😋<br><br>
+17th October 2023... The first kiss of my lifeee....🙈 Omg how weird and awkward it was lol... I was really nervous and I didn't know if I was doing it the right.. it was full of hesitation, nervousness and confusion and honestly that's how its meant to be...🙂‍↔️ First kisses don't need to be perfect.. it needs to memorable and for us, it is...❤️From having a short and nervous kiss to kissing for hours and still not being able to get enough of eachother... We progressed a lot 😌... and looking for more and more such progress with you! And i will keep stealing kisses from you whenever I get a chance haha...😛
+</div>
+
+<div class="moment">
+First time holding hands and feeling your touch...🫠 <br><br>
+I don't really remember when but I remember that exact feeling when we were about to leave and we had to cross the road.. and you asked me to hold your hand just to make sure I am safe...🥺 That first touch of yours it made my heart skip a beat and gave me butterflies...🦋 And another day, you just randomly put your hands on my shoulders and held me close to you...😩 That was the first time u ever did that and pulled me closer... It did give me butterflies again and even still I keep thinking about that moment and about that feeling I got that day...🫶🏻
+</div>
+
+<div class="moment">
+The Proposal 💍<br><br>
+I know it wasn't a proper proposal, it was kinda awkward and weird and it happened just between you and me in a private little space but still it is a memorable incident for me...👀 You went on your knees and asked me to be your forever and gave me a ring...🤭 I said yes instantly without a second thought and u put that ring on my finger and kissed my hand..🫠 Omg how cute... and the intimacy it holds!!!🤌🏻
+</div>
+
+<div class="moment">
+And that brings me to this moment…<br>
+<button onclick="showPage(5)">Confession 💞</button>
+</div>
+
+</div>
+
+<!-- PAGE 5 -->
+<div id="page5" class="page">
+<div id="p5text" class="typing handwritten"></div>
+<button id="yes1" onclick="showPage(6)" style="display:none;">Obviously 😌</button>
+<button id="yes2" onclick="showPage(6)" style="display:none;">Hell yeah 🙂‍↕️</button>
+</div>
+
+<!-- PAGE 6 -->
+<div id="page6" class="page">
+<div class="typing final-message">
+I knew you would…<3<br>
+You are my best friend and the absolute love of my life... <br>
+Every day with you is a new adventure and a treasured gift, filling my world with laughter, warmth, and unparalleled happiness...🥺<br>
+I am so proud to be yours <3 <br>
+In a world full of chaos, you are my tranquil oasis and my greatest source of strength...😚 <br> 
+I love you more than words can express—not just for who you are, <br>
+But for how you make me feel: cherished, safe, and truly loved. Thank you for being my forever 💟<br>
+Happy Valentine’s Day to the man who owns my heart ❤️
+</div>
+<button onclick="showPage(7)">Final Surprise 💫</button>
+</div>
+
+<!-- PAGE 7 -->
+<div id="page7" class="page">
+<div id="p7text" class="typing handwritten final-message"></div>
+
+<div class="typing handwritten">
+Even though we might be apart today, you are closer to my heart than ever...😌 <br> 
+I am constantly reminded of how lucky I am to have a love like yours—a love that is patient, kind, and true..🤌🏻<br>
+I can't wait to build a million more memories with you... 🥰<br>
+I love you ❤️
+</div>
+
+<button onclick="releaseKisses()" id="p7btn" style="display:none;">
+I love you more <3
+</button>
+
+</div>
+
+<script>
+
+// floating hearts
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.innerHTML="🤍";
+heart.className="heart";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),10000);
+},500);
+
+function startPage7(){
+
+let el = document.getElementById("p7text");
+
+el.innerHTML = "";
+
+typeText(
+el,
+[
+],
+()=>{
+document.getElementById("p7btn").style.display="inline-block";
+}
+);
+
+}
+
+// show page
+function showPage(n){
+
+let current = document.querySelector(".page.active");
+
+if(current){
+
+current.classList.add("fade-out");
+
+setTimeout(()=>{
+
+current.classList.remove("active","fade-out");
+
+let next = document.getElementById("page"+n);
+
+next.classList.add("active");
+
+/* THIS LINE FIXES THE PROBLEM */
+window.scrollTo({
+top: 0,
+behavior: "smooth"
+});
+
+if(n===3) startPage3();
+if(n===5) startPage5();
+if(n===7) startPage7();
+
+},1000);
+
+}
+
+}
+
+// typing function
+function typeText(element, lines, callback){
+
+element.innerHTML = "";
+
+let lineIndex = 0;
+
+function showLine(){
+
+if(lineIndex >= lines.length){
+
+if(callback) callback();
+
+return;
+
+}
+
+let line = document.createElement("div");
+
+line.style.opacity = "0";
+
+line.style.transform = "translateY(30px)";
+
+line.style.transition = "all 1.2s ease";
+
+line.innerHTML = lines[lineIndex];
+
+element.appendChild(line);
+
+setTimeout(()=>{
+line.style.opacity = "1";
+line.style.transform = "translateY(0)";
+},100);
+
+lineIndex++;
+
+setTimeout(showLine, 1200);
+
+}
+
+showLine();
+
+}
+
+// page1 typing
+typeText(
+document.getElementById("p1text"),
+[
+"This is not just a website…",
+"This is something more…🫣",
+"Something only you can understand…🤫",
+"But first…",
+"I need to know something…"
+],
+()=>document.getElementById("p1btn").style.display="block"
+);
+
+// answer check
+function checkAnswer(){
+let ans=document.getElementById("answer").value;
+if(ans.includes("Which newspaper?")){
+showPage(3);
+}else{
+document.getElementById("hint").innerHTML=
+"Hint: It was a reply that you gave me to the story I posted 😜";
+}
+}
+
+// page3 typing
+function startPage3(){
+let el=document.getElementById("p3text");
+el.innerHTML="";
+typeText(
+el,
+[
+"Initializing Valentine's Surprise…",
+"Loading Memories…",
+"Preparing Something Special…"
+],
+()=>document.getElementById("p3btn").style.display="block"
+);
+}
+
+// page5 typing
+function startPage5(){
+let el=document.getElementById("p5text");
+el.innerHTML="";
+typeText(
+el,
+[
+"I’ve been thinking about us…",
+"About everything we’ve been through…🥹",
+"Every laugh…",
+"Every moment…😌",
+"Every memory…",
+"And I realized something…🫣",
+"You’re not just someone in my life…",
+"You are my favorite part of it…🫠",
+"So today…",
+"I want to ask you something…",
+"WILL YOU BE MY VALENTINE, BABE? 🥺"
+],
+()=>{
+document.getElementById("yes1").style.display="inline-block";
+document.getElementById("yes2").style.display="inline-block";
+}
+);
+}
+
+
+// kisses explosion
+function releaseKisses(){
+
+let count = 0;
+
+let interval = setInterval(()=>{
+
+let kiss = document.createElement("div");
+
+kiss.innerHTML = "💋";
+
+kiss.className = "kiss";
+
+kiss.style.left = Math.random()*100 + "vw";
+
+kiss.style.top = Math.random()*100 + "vh";
+
+kiss.style.opacity = "0";
+
+kiss.style.transition = "opacity 1s";
+
+document.body.appendChild(kiss);
+
+setTimeout(()=>{
+kiss.style.opacity = "1";
+},50);
+
+count++;
+
+if(count >= 200){
+clearInterval(interval);
+}
+
+},180); // speed of appearance (lower = faster, higher = slower)
+
+}
+
+/* cinematic scroll reveal */
+
+const moments = document.querySelectorAll('.moment');
+
+const observer = new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting){
+
+entry.target.classList.add('show');
+
+}
+
+});
+
+},{
+threshold: 0.35
+});
+
+moments.forEach(moment => observer.observe(moment));
+
+
+</script>
+
+</body>
+</html>
